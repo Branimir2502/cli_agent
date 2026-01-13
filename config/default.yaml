@@ -1,6 +1,8 @@
 # config/default.yaml
 
-model_path: "/models/qwen2.5-3b-q4.gguf"
+# Tested with Phi-4-mini GGUF from Hugging Face:
+# https://huggingface.co/unsloth/Phi-4-mini-instruct-GGUF
+model_path: "/models/Phi-4-mini-instruct-Q4_K_M.gguf"
 
 runtime:
   n_ctx: 2048
