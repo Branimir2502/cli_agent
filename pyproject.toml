@@ -15,6 +15,7 @@ authors = [
 requires-python = ">=3.12"
 dependencies = [
   "pyyaml>=6.0",
+  "llama-cpp-python>=0.3.0",
 ]
 
 [tool.setuptools]
