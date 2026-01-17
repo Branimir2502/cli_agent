@@ -2,6 +2,7 @@
 
 from pathlib import Path
 from cli_agent.config import load_config
+from cli_agent.model import load_model
 import argparse
 import sys
 
@@ -17,8 +18,12 @@ def main():
 
     try:
         config = load_config(args.config)
-        print("Configuration loaded successfully:")
-    except (KeyError, ValueError, FileNotFoundError) as e:
+        model = load_model(
+            Path(config["model_path"]),
+            config["runtime"]["n_ctx"],
+            config["runtime"]["n_gpu_layers"])
+        print("Config OK. Model loaded.")
+    except (KeyError, ValueError, FileNotFoundError, OSError) as e:
         print(f"Error loading configuration: {e}")
         sys.exit(1)
 
