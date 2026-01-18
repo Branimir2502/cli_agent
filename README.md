@@ -73,6 +73,17 @@ A plain-language explanation of the design and trade-offs is provided in `docs/d
 
 ---
 
+## Install
+
+CPU (default):
+python -m pip install -e .
+
+CUDA (optional, NVIDIA GPUs only):
+python -m pip install llama-cpp-python --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cu124
+python -m pip install -e .
+
+---
+
 ## Configuration
 
 Runtime behavior is controlled via a YAML configuration file
@@ -90,7 +101,8 @@ Instructions will be added once v1.0.0 is complete and verified.
 
 ## Benchmarking
 
-Basic load-time and inference benchmarks are included in v1.0.0.
+Basic performance benchmarks are included in v1.0.0, focusing on inference latency,
+throughput, and resource usage under different runtime configurations.
 
 Results and usage examples will be documented once measurements are available.
 
@@ -106,14 +118,14 @@ Results and usage examples will be documented once measurements are available.
 
 ## Roadmap (Planned)
 
-* **v1.1:** memory-based fast path
-* **v1.2:** dual routing (fast NLP vs SLM reasoning)
+* **v1.1:** memory-aware fast path
+* **v1.2:** dual routing (fast heuristics vs SLM reasoning)
 * **v1.3:** local document retrieval and degradation analysis
 
 ---
 
 ## License
 
-This project is intended for educational and portfolio use.
+No license specified yet. Intended for educational and portfolio use.
 
 ---
