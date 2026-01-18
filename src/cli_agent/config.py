@@ -1,4 +1,4 @@
-## src/cli_agent/config.py
+# src/cli_agent/config.py
 
 from pathlib import Path
 import yaml

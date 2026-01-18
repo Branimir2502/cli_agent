@@ -8,3 +8,4 @@ def test_load_default_config():
     config = load_config(config_path)
 
     assert isinstance(config, dict)
+    
