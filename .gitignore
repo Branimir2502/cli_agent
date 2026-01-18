@@ -18,3 +18,4 @@ models/
 
 # OS junk
 .DS_Store
+benchmarks.json
