@@ -134,21 +134,6 @@ This keeps the system easy to reason about and easy to audit.
 
 ---
 
-## Typical Workflow
-
-1. Edit `config/default.yaml` to set constraints and model path
-2. Run `python3 scripts/run_benchmark.py`
-3. Review generated `best.cpu.yaml` / `best.nvidia.yaml`
-4. Run the agent:
-   - `cli_agent`
-   - `cli_agent --cpu`
-   - `cli_agent --gpu`
-   - `cli_agent --prompt "Summarise this."`
-   - `cli_agent --config config/default.yaml --gpu --prompt "Explain attention."`
-
-
----
-
 ## Non-Goals (Intentional Omissions)
 
 - No training or fine-tuning

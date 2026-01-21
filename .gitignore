@@ -19,3 +19,7 @@ models/
 # OS junk
 .DS_Store
 benchmarks.json
+
+# Generated files
+config/best.*.yaml
+benchmarks.json

@@ -92,9 +92,23 @@ Configuration is externalized to keep code deterministic and reproducible.
 
 ---
 
-## Running the Project
+## Typical Workflow
 
-Instructions will be added once v1.0.0 is complete and verified.
+1. Edit `config/default.yaml` to set model path and runtime constraints.
+
+2. Run benchmarking to derive best-known runtime parameters:
+* scripts/run_benchmark.py
+This generates:
+* config/best.cpu.yaml
+* config/best.nvidia.yaml (only if GPU offload is available)
+
+3. Run the agent:
+Default (base config):
+* cli-agent
+* cli-agent --cpu
+* cli-agent --gpu
+* cli-agent --prompt "Summerize this:"
+* cli-agent --config config/default.yaml --gpu --prompt "Explain attention.
 
 ---
 
