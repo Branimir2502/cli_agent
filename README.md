@@ -41,10 +41,9 @@ These features are intentionally excluded to preserve clarity and correctness.
 
 High-level data flow:
 
-```
 CLI → Configuration → Model → Output
-                ↘ Benchmarking (optional)
-```
+                ↘ Benchmarking 
+
 
 Each component has a single responsibility and minimal coupling.
 

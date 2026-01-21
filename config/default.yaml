@@ -14,4 +14,4 @@ generation:
   max_tokens: 256
 
 stop:
-  - "</s>"
+  - "<|end|>"
