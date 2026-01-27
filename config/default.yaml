@@ -15,3 +15,10 @@ generation:
 
 stop:
   - "<|end|>"
+
+benchmark:
+  prompt: "Write a 6-sentence self-introduction as a command-line assistant."
+  repeats: 3
+  min_tps: 15.0
+  n_ctx_train_max: 131072
+  gpu_layers_max_default: 32

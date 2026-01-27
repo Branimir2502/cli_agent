@@ -26,3 +26,4 @@ where = ["src"]
 
 [project.scripts]
 cli-agent = "cli_agent.main:main"
+benchmark = "cli_agent.run_benchmark:main"

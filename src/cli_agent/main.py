@@ -106,7 +106,6 @@ def main() -> int:
             stop=config.get("stop"),
         )
     finally:
-        # Ensure resources are released promptly (useful for GPU runs)
         del model
 
     text = result["choices"][0]["message"]["content"].strip()

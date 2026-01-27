@@ -1,94 +1,62 @@
 # `cli-agent` (v1.0.0)
 
-A minimal, fully local **CLI-based text-to-text agent** built around a small language model (SLM).
+- A small CLI wrapper around `llama.cpp` for running local GGUF models and deriving machine-specific runtime settings.
 
-This project is designed as a **learning-focused, portfolio-quality system** for junior and early-career applied AI engineers interested in **local inference, system structure, and performance awareness**.
+- v1.0.0 is local inference plus a benchmark-driven configuration pass.
 
 ---
 
 ## Scope (v1.0.0)
 
-Version **v1.0.0** is intentionally limited and frozen.
-
 It provides:
 
-* Fully offline inference on a local machine
-* A simple command-line interface
-* Local model execution via `llama.cpp`
-* File-based runtime configuration
-* Basic performance benchmarking
-* Clean, explainable Python project structure
-
-Anything outside this list is explicitly **out of scope** for v1.0.0.
+- Offline text generation (CPU, optional NVIDIA GPU offload)
+- CLI entry point
+- YAML-based runtime configuration
+- Benchmark script to search a limited parameter space and write best configs
 
 ---
 
-## Non-Goals
+## Out of Scope (v1.0.0)
 
-This project does **not** aim to:
+Not included in this version:
 
-* Maintain conversation state or long-term memory
-* Implement routing, tools, or hybrid inference
-* Provide a web or graphical interface
-* Use cloud services or external APIs
-* Serve as a general-purpose chatbot framework
-
-These features are intentionally excluded to preserve clarity and correctness.
+- Conversation state / long-term memory
+- Tool use, routing, or multi-step agent logic
+- Web/GUI interfaces
+- Cloud services or external APIs
+- A general-purpose chatbot framework
 
 ---
 
 ## Architecture Overview
 
-High-level data flow:
+High-level flow:
 
-CLI → Configuration → Model → Output
-                ↘ Benchmarking 
-
-
-Each component has a single responsibility and minimal coupling.
-
-A plain-language explanation of the design and trade-offs is provided in `docs/design.md`.
+CLI -> config -> model -> output
+    -> benchmark
 
 ---
 
-## Technology Stack
+## Repository Layout
 
-* **Language:** Python
-* **Inference backend:** `llama.cpp`
-* **Model format:** GGUF
-* **Interface:** Command-line (CLI)
-* **Execution:** Fully local, offline
-* **Primary target:** PC
-
----
-
-## Repository Structure
-
-* `src/cli_agent/` — core application code
-* `config/` — runtime configuration files
-* `scripts/` — helper scripts (e.g. benchmarks)
-* `tests/` — minimal smoke and correctness tests
-* `docs/` — design notes and architectural explanations
+- `src/cli_agent/` — package code and CLI entry point
+- `config/` — configuration files (`default.yaml`, generated best configs)
+- `tests/` — smoke/correctness tests
+- `docs/` — design notes
 
 ---
 
 ## Install
 
-CPU (default):
-python -m pip install -e .
+Editable install:
+- python -m pip install -e .
 
-CUDA (optional, NVIDIA GPUs only):
-python -m pip install llama-cpp-python --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cu124
-python -m pip install -e .
+CUDA (optional, NVIDIA only). Install llama-cpp-python CUDA wheel, then install this repo:
 
----
+- python -m pip install llama-cpp-python --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cu124
 
-## Configuration
-
-Runtime behavior is controlled via a YAML configuration file
-(e.g. `config/default.yaml`).
-
-Configuration is externalized to keep code deterministic and reproducible.
+- python -m pip install -e .
 
 ---
 
@@ -96,49 +64,44 @@ Configuration is externalized to keep code deterministic and reproducible.
 
 1. Edit `config/default.yaml` to set model path and runtime constraints.
 
-2. Run benchmarking to derive best-known runtime parameters:
-* scripts/run_benchmark.py
-This generates:
-* config/best.cpu.yaml
-* config/best.nvidia.yaml (only if GPU offload is available)
+2. Run benchmarking:
+- benchmark
 
-3. Run the agent:
-Default (base config):
-* cli-agent
-* cli-agent --cpu
-* cli-agent --gpu
-* cli-agent --prompt "Summerize this:"
-* cli-agent --config config/default.yaml --gpu --prompt "Explain attention.
+Outputs:
+- config/best.cpu.yaml
+
+- config/best.nvidia.yaml (only if GPU offload is available)
+
+Run:
+- cli-agent
+
+Examples:
+- cli-agent --cpu
+
+- cli-agent --gpu
+
+- cli-agent --prompt "Write a 6-sentence self-introduction as a command-line assistant."
+
+- cli-agent --config config/default.yaml --gpu --prompt "Write a 6-sentence self-introduction as a command-line assistant."
 
 ---
 
 ## Benchmarking
 
-Basic performance benchmarks are included in v1.0.0, focusing on inference latency,
-throughput, and resource usage under different runtime configurations.
+- Basic performance benchmarks are included in v1.0.0, focusing on inference latency, throughput, and resource usage under different runtime configurations.
 
-Results and usage examples will be documented once measurements are available.
-
----
-
-## Development Notes
-
-* Built incrementally with explicit version milestones
-* Emphasis on correctness, clarity, and explainability
-* Features are added only after previous versions are complete
+- Results and usage examples will be documented once measurements are available.
 
 ---
 
-## Roadmap (Planned)
+## Version Notes
 
-* **v1.1:** memory-aware fast path
-* **v1.2:** dual routing (fast heuristics vs SLM reasoning)
-* **v1.3:** local document retrieval and degradation analysis
+- Future versions expand beyond v1.0.0 scope (memory, routing, retrieval). v1.0.0 remains a stable baseline.
 
 ---
 
 ## License
 
-No license specified yet. Intended for educational and portfolio use.
+- Not set yet.
 
 ---
