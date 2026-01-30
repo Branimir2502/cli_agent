@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "cli-agent"
-version = "0.1.0"
+version = "1.0.1"
 description = "Minimal offline CLI agent using a local small language model"
 readme = "README.md"
 authors = [

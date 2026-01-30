@@ -59,7 +59,7 @@ def main() -> int:
     parser.add_argument(
         "--prompt",
         type=str,
-        default="Explain a simple idea.",
+        default="Write a 6-sentence self-introduction as a command-line assistant.",
         help="Prompt to send to the model",
     )
 
