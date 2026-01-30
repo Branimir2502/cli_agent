@@ -13,8 +13,8 @@ This repo is a small harness around `llama.cpp` for two jobs:
 
 Two concerns, two entry points:
 
-- **Benchmark / provisioning (offline):** `src/cli_agent/run_benchmark.py` (`benchmark`)
-- **Runtime (online):** `src/cli_agent/main.py` (`cli-agent`)
+- **Benchmark:** `src/cli_agent/run_benchmark.py` (`benchmark`)
+- **Runtime:** `src/cli_agent/main.py` (`cli-agent`)
 
 ---
 
